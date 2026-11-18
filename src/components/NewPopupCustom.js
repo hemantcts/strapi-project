@@ -34,13 +34,19 @@ export const NewPopupCustom = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const openPopup2 = (data) => {
-        openBtnRef.current?.click();
-    }
+    //const openPopup2 = (data) => {
+      //  openBtnRef.current?.click();
+    //}
     
+    // useEffect(() => {
+    //     openPopup2();
+    // }, [])
     useEffect(() => {
-        openPopup2();
-    }, [])
+    fetch('https://backend.medzentrum.ch/api/popups?filters[Popup_id][$eq]=9')
+        .then(r => r.json())
+        .then(d => { if (d?.data?.[0]?.Aktiv) openBtnRef.current?.click(); })
+        .catch(() => {});
+    }, []);
 
     return (
         <>
