@@ -6,7 +6,7 @@ import { MyButton } from '../mini_components/MyButton'
 import { Blogs } from '../Blogs'
 import Footer from '../Footer'
 import { StickyButton } from '../mini_components/StickyButton'
-import Select from "react-select";
+// import Select from "react-select";
 
 export const UbersichtGesundheitsthemen = ({ data, color }) => {
     const activeLink = { link1: false, link2: false, link3: false, link4: true, link5: false, link6: false }

@@ -102,7 +102,7 @@ export const PopupCustom = () => {
                 type="button"
                 className="d-none"
                 data-bs-toggle="modal"
-                data-bs-target="#myModal2"
+                data-bs-target="#festtageModal"
                 ref={openBtnRef}
             >
                 Open Modal
@@ -111,20 +111,20 @@ export const PopupCustom = () => {
             {/* The actual modal */}
             <div
                 className="modal fade"
-                id="myModal2"
+                id="festtageModal"
                 tabIndex="-1"
                 aria-hidden="true"
             >
-                <div className="modal-dialog modal-dialog-centered popup-container" style={{ width: '780px' }}>
+                <div className="modal-dialog modal-dialog-centered popup-container" style={{ width: mobileWidth ? '780px' : 'fit-content' }}>
                     <div
                         className="modal-content d-flex flex-row overflow-hidden popup"
                     >
                         {/* Left Side: Text */}
-                        <div className={`d-flex flex-column justify-content-center popup-box ${mobileWidth ? 'order-2' : ''}`} style={{ backgroundColor: '#d0d8e6', width: '100%', backgroundImage: `url(${heartImage})`, backgroundRepeat: 'no-repeat', backgroundSize: mobileWidth ? '8rem' : 'contain', backgroundPosition: mobileWidth ? '95% -5rem' : '96% -7rem' }}>
+                        <div className={`d-flex flex-column justify-content-center popup-box ${mobileWidth ? 'order-2' : ''}`} style={{ backgroundColor: '#d0d8e6', width: '100%', ...(mobileWidth ? {} : { padding: '20px 3rem 20px 20px' }), backgroundImage: `url(${heartImage})`, backgroundRepeat: 'no-repeat', backgroundSize: mobileWidth ? '5.5rem auto' : '12rem auto', backgroundPosition: mobileWidth ? '97% -1.9rem' : '96% -7rem' }}>
                             {popupData?.Titel && (
                                 <div className="block text-start">
                                     {mobileWidth ? (
-                                        <div className="popup-heading mb-3" style={{ color: 'rgb(13, 101, 155)', fontWeight: 500, fontSize: 'var(--bs-h35)' }}>
+                                        <div className="popup-heading festtage-heading mb-3" style={{ color: 'rgb(13, 101, 155)', fontWeight: 500, fontSize: 'var(--bs-h35)' }}>
                                             {/* Unsere <b>Öffnungszeiten</b> <br /> über die Festtage */}
                                             <div dangerouslySetInnerHTML={{
                                                 __html: popupData?.Titel
@@ -133,21 +133,19 @@ export const PopupCustom = () => {
                                             }} />
                                         </div>
                                     ) : (
-                                        <div className="popup-heading mb-3" style={{ color: 'rgb(13, 101, 155)', fontWeight: 500, fontSize: 'var(--bs-h35)' }}>
+                                        <div className="popup-heading festtage-heading mb-3" style={{ color: 'rgb(13, 101, 155)', fontWeight: 500, fontSize: 'var(--bs-h35)' }}>
                                             <div dangerouslySetInnerHTML={{
                                                 __html: popupData?.Titel
-                                                    .replace('Öffnungszeiten', '<b>Öffnungszeiten</b>')
-                                                    .replace('über ', 'über <br /> ')
+                                                    .replace('Öffnungszeiten', '<b>Öffnungszeiten</b> <br />')
                                             }} />
                                         </div>
                                     )}
                                 </div>
                             )}
 
-                            <table className='popup_table' cellpadding="6" cellspacing="0" style={{ borderCollapse: 'collapse', width: '100%', textAlign: 'start', fontWeight: '500', fontSize: 'var(--bs-fs18)' }}>
-                                {/* <thead style={{backgroundColor: '#e6f0fa'}}> */}
+                            <table className='popup_table festtage-table' cellPadding="6" cellSpacing="0" style={{ borderCollapse: 'collapse', textAlign: 'start', fontWeight: '500', fontSize: 'var(--bs-fs20)' }}>
                                 <thead style={{ borderBottom: '1px solid rgb(13, 101, 155)' }}>
-                                    <tr style={{ fontSize: 'var(--bs-fs20)' }}>
+                                    <tr>
                                         <th></th>
                                         <th>Apotheke</th>
                                         <th>Ärztehaus</th>
@@ -155,34 +153,17 @@ export const PopupCustom = () => {
                                 </thead>
                                 <tbody>
                                     {popupData?.Festtage_Info?.map((info, i) => (
-                                        <tr key={i} style={{ borderBottom: i !== popupData?.Festtage_Info.length - 1 ? '1px solid rgb(13, 101, 155)' : 'none' }}>
-                                            <td style={{ padding: '0.4rem 0' }}>{info?.Titel}</td>
-                                            <td style={{ padding: '0.4rem 0' }}>{info?.Apotheke}</td>
-                                            <td style={{ padding: '0.4rem 0' }}>{info?.Aerztehaus}</td>
+                                        <tr key={i} style={{ borderBottom: '1px solid rgb(13, 101, 155)' }}>
+                                            <td>{info?.Titel}</td>
+                                            <td>{info?.Apotheke}</td>
+                                            <td>{info?.Aerztehaus}</td>
                                         </tr>
                                     ))}
-                                    <tr>
+                                    <tr className='festtage-note'>
                                         <td></td>
+                                        <td>(*durchgehend)</td>
                                         <td></td>
-                                        <td>(*durchgehend) </td>
                                     </tr>
-                                </tbody>
-                            </table>
-
-                            <br />
-
-                            <div className="popup-heading" style={{ color: 'rgb(13, 101, 155)', fontWeight: '600' }}>
-                                {popupData?.Untertitel}
-                            </div>
-
-                            <table cellpadding="6" cellspacing="0" style={{ borderCollapse: 'collapse', width: '100%', fontWeight: '500', fontSize: 'var(--bs-fs18)' }}>
-                                <tbody>
-                                    {popupData?.Zeitplan?.map((info, i) => (
-                                        <tr key={i} style={{ borderTop: '1px solid rgb(13, 101, 155)' }}>
-                                            <td style={{ padding: '0.4rem 0' }}>{info?.Tage}</td>
-                                            <td style={{ padding: '0.4rem 0' }}>{info?.Zeit}</td>
-                                        </tr>
-                                    ))}
                                 </tbody>
                             </table>
 

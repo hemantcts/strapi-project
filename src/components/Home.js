@@ -259,6 +259,7 @@ const Home = () => {
             </section>
             <Footer />
 
+            <PopupCustom />
             <NewPopupCustom />
 
 

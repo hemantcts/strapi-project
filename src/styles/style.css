@@ -2692,3 +2692,47 @@ input[type=number] {
         }
     }
 }
+/* Festtage popup */
+.festtage-table {
+    align-self: flex-start;
+}
+
+.festtage-heading::before {
+    display: none;
+}
+
+.festtage-table th,
+.festtage-table td {
+    padding: 0.45rem 2.5rem 0.45rem 0;
+    white-space: nowrap;
+}
+
+.festtage-table th:last-child,
+.festtage-table td:last-child {
+    padding-right: 0;
+}
+
+.festtage-table th {
+    font-weight: 700;
+}
+
+.festtage-table .festtage-note td {
+    font-size: var(--bs-fs18);
+}
+
+@media (max-width: 575px) {
+    .festtage-table {
+        align-self: stretch;
+        font-size: 13px !important;
+    }
+
+    .festtage-table th,
+    .festtage-table td {
+        padding: 0.35rem 0.5rem 0.35rem 0;
+        white-space: normal;
+    }
+
+    .festtage-table .festtage-note td {
+        font-size: 12px;
+    }
+}
